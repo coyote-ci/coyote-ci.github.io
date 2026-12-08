@@ -1,21 +1,24 @@
 ---
 interface Props {
-  label?: string;
+  placement?: 'header' | 'mobile' | 'footer';
 }
 
-const { label = 'Primary' } = Astro.props;
+const { placement = 'header' } = Astro.props;
+const repository = 'https://github.com/coyote-ci/coyote-ci';
 const links = [
   ['/', 'Home'],
   ['/docs/', 'Docs'],
   ['/blog/', 'Blog'],
   ['/releases/', 'Releases'],
   ['/community/', 'Community'],
-  ['https://github.com/coyote-ci/coyote-ci', 'GitHub'],
 ];
 ---
 
-<nav aria-label={label}>
-  <ul class="flex flex-wrap items-center gap-x-4 gap-y-1">
+<nav
+  class={placement}
+  aria-label={placement === 'footer' ? 'Footer' : 'Primary'}
+>
+  <ul>
     {links.map(([href, text]) => (
       <li>
         <a
@@ -26,24 +29,87 @@ const links = [
         </a>
       </li>
     ))}
+    <li class="repository">
+      <a href={repository}>GitHub</a>
+    </li>
   </ul>
 </nav>
 
 <style>
   ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.5rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-inline: 0.5rem;
+    border-radius: var(--site-radius-control);
     color: var(--site-text);
     text-decoration: none;
   }
 
   a:hover,
+  a:active {
+    background: var(--site-interactive-surface);
+  }
+
+  a:active,
+  .repository a,
+  a[aria-current='page'] {
+    color: var(--site-accent);
+  }
+
   a[aria-current='page'] {
     text-decoration: underline;
-    text-underline-offset: 0.25em;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.3em;
+  }
+
+  .header ul {
+    flex-wrap: nowrap;
+  }
+
+  .header .repository {
+    padding-inline-start: 0.5rem;
+    border-inline-start: 1px solid var(--site-border);
+  }
+
+  .mobile ul {
+    display: grid;
+    gap: 0.25rem;
+    margin-block-start: 0.5rem;
+    padding-block-start: 0.5rem;
+    border-block-start: 1px solid var(--site-border);
+  }
+
+  .mobile a {
+    display: flex;
+  }
+
+  .mobile .repository {
+    border-block-start: 1px solid var(--site-border);
+  }
+
+  .footer ul {
+    gap: 0.25rem 1rem;
+  }
+
+  .footer a {
+    min-height: 1.75rem;
+    padding-inline: 0;
+    color: inherit;
+  }
+
+  .footer a:hover {
+    background: none;
+    text-decoration: underline;
   }
 </style>

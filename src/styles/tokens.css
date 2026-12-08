@@ -6,6 +6,7 @@
   --site-text-muted: light-dark(#5f6773, #bdb4a8);
   --site-brand: light-dark(#8fb5d6, #7fa8c6);
   --site-accent: light-dark(#315d7d, #a3c6df);
+  --site-interactive-surface: light-dark(#e8eef2, #2e363c);
   --site-warm-neutral: light-dark(#cbbba3, #6b5748);
   --site-border: light-dark(#ded7ca, #453d36);
   --site-border-strong: light-dark(#837e73, #888078);

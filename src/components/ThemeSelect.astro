@@ -1,5 +1,5 @@
 <label class="theme-select">
-  <span>Theme</span>
+  <span class="theme-select-label">Theme</span>
   <select data-theme-select>
     <option value="system">System</option>
     <option value="light">Light</option>
@@ -52,18 +52,22 @@
   .theme-select {
     display: inline-flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.5rem;
     color: var(--site-text);
     font-size: 0.875rem;
   }
 
   select {
-    min-height: 2rem;
-    padding: 0.15rem 0.35rem;
+    min-height: 2.75rem;
+    padding: 0.25rem;
     border: 1px solid var(--site-border-strong);
     border-radius: var(--site-radius-control);
     background: var(--site-surface);
     color: inherit;
     font: inherit;
+  }
+
+  select:hover:not(:disabled) {
+    background: var(--site-interactive-surface);
   }
 </style>
