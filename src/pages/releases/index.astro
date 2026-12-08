@@ -1,15 +1,114 @@
 ---
+import snapshot from '../../data/releases.json';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import { releasesUrl, validateSnapshot } from '../../lib/releases';
+
+const description =
+  'Follow the evolution of Coyote CI. Find release notes, installation instructions, and published software releases.';
+const { releases, latestStableTag } = validateSnapshot(snapshot);
+const featured = releases.find(({ tag }) => tag === latestStableTag);
+const history = releases.filter(({ tag }) => tag !== latestStableTag);
+const hasStable = releases.some(({ prerelease }) => !prerelease);
+const date = new Intl.DateTimeFormat('en', {
+  dateStyle: 'long',
+  timeZone: 'UTC',
+});
 ---
 
-<SiteLayout
-  title="Releases"
-  description="Release notes and downloads for Coyote CI."
->
+<SiteLayout title="Releases" description={description}>
   <h1>Releases</h1>
+  <p>{description}</p>
+
+  {featured && (
+    <section class="release-section" aria-labelledby="latest-stable">
+      <h2 id="latest-stable">Latest stable release</h2>
+      <h3>{featured.name ?? featured.tag}</h3>
+      <p class="release-meta">
+        <time datetime={featured.publishedAt}>
+          {date.format(new Date(featured.publishedAt))}
+        </time>
+      </p>
+      <p>
+        <a href={featured.url}>View release on GitHub</a>
+      </p>
+    </section>
+  )}
+
+  {releases.length === 0 ? (
+    <p class="release-section">
+      No Coyote CI releases have been published yet.
+    </p>
+  ) : (
+    history.length > 0 && (
+      <section class="release-section" aria-labelledby="release-history">
+        <h2 id="release-history">Release history</h2>
+        {!hasStable && <p>No stable release has been published yet.</p>}
+        <ol class="release-history site-reading" role="list">
+          {history.map((release) => (
+            <li>
+              <a href={release.url}>{release.name ?? release.tag}</a>
+              <p class="release-meta">
+                <time datetime={release.publishedAt}>
+                  {date.format(new Date(release.publishedAt))}
+                </time>
+                {release.prerelease && <span>Prerelease</span>}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </section>
+    )
+  )}
   <p>
-    <a href="https://github.com/coyote-ci/coyote-ci/releases">
-      View releases on GitHub
-    </a>
+    <a href={releasesUrl}>All releases on GitHub</a>
   </p>
+
+  <section class="release-section site-prose" aria-labelledby="installation">
+    <h2 id="installation">Installation</h2>
+    {releases.length === 0 ? (
+      <p>
+        For installation requirements and deployment options, see the{' '}
+        <a href="/docs/install/docker-compose/">Docker Compose guide</a>.
+        Release-specific installation assets and instructions will be available
+        through GitHub Releases.
+      </p>
+    ) : (
+      <p>
+        See the <a href="/docs/install/docker-compose/">Docker Compose guide</a>{' '}
+        for general guidance. The guide is based on a source snapshot, not a
+        specific release. Consult your selected release’s notes for
+        release-specific installer coordinates, assets, and checksums.
+      </p>
+    )}
+  </section>
 </SiteLayout>
+
+<style>
+  .release-section {
+    margin-block-start: 2rem;
+  }
+
+  .release-history {
+    list-style: none;
+    padding-inline-start: 0;
+  }
+
+  .release-history li {
+    margin: 0;
+    padding-block: 0.75rem;
+    border-block-start: 1px solid var(--site-border);
+  }
+
+  .release-history a,
+  h3 {
+    overflow-wrap: anywhere;
+  }
+
+  .release-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    margin-block: 0.25rem 0;
+    color: var(--site-text-muted);
+  }
+</style>
