@@ -14,7 +14,23 @@ export default defineConfig({
       favicon: '/brand/coyote-monogram.svg',
       customCss: ['./src/styles/global.css', './src/styles/starlight.css'],
       sidebar: [
-        { label: 'Documentation', items: ['docs'] },
+        {
+          label: 'Start Here',
+          items: [
+            'docs',
+            'docs/install/docker-compose',
+            'docs/getting-started',
+          ],
+        },
+        {
+          label: 'Guides',
+          items: [
+            'docs/guides/jobs-and-pipelines',
+            'docs/guides/builds-and-notifications',
+            'docs/guides/artifacts-and-releases',
+          ],
+        },
+        { label: 'Reference', items: ['docs/reference/pipeline'] },
         {
           label: 'Coyote CI',
           items: [

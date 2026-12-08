@@ -1,0 +1,43 @@
+{
+  "owner": "docs:sync",
+  "repository": "https://github.com/coyote-ci/coyote-ci",
+  "commit": "b34029bb89bf5f4b5756c392e8baef62e0bd079c",
+  "manifestSha256": "0064e5eb48b2160c385fce3ff4e339b24f2e3579b1bf98060a1e4227e976f756",
+  "files": [
+    {
+      "source": "deploy/docs/single-host-compose.md",
+      "path": "src/content/docs/upstream/docker-compose.md",
+      "sha256": "a4a687e7d38ddbd35c78e74c6b95f4eeb0d0592cea834e04ae58b0d92911d93e"
+    },
+    {
+      "source": "docs/getting-started.md",
+      "path": "src/content/docs/upstream/getting-started.md",
+      "sha256": "580b356656e50a85714ca3e1fbd3146da5bce958ce6dae5946a942877cc00265"
+    },
+    {
+      "source": "docs/guides/jobs-and-pipelines.md",
+      "path": "src/content/docs/upstream/jobs-and-pipelines.md",
+      "sha256": "ac210cf1e49680bc7177268a346c6aa67475486dd7dc681657962f4948ef9682"
+    },
+    {
+      "source": "docs/guides/builds-and-notifications.md",
+      "path": "src/content/docs/upstream/builds-and-notifications.md",
+      "sha256": "3af21f91de9914373aca4daa9977d903c2356ec3ddcd6c4ca6478330eb28f266"
+    },
+    {
+      "source": "docs/guides/artifacts-and-releases.md",
+      "path": "src/content/docs/upstream/artifacts-and-releases.md",
+      "sha256": "f57110a1a66447398f38ffee78453bf7a799ca796ca0d251bea66f79613e80bc"
+    },
+    {
+      "source": "docs/reference/pipeline.md",
+      "path": "src/content/docs/upstream/pipeline.md",
+      "sha256": "507b4836625e0f0cb25130637dd4b4d88672e82e61e492f56937e215e93dd960"
+    },
+    {
+      "source": "LICENSE",
+      "path": "public/licenses/coyote-ci-upstream.txt",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    }
+  ]
+}

@@ -3,6 +3,7 @@
 - `astro.config.mjs`: static output, canonical origin, Starlight routing and overrides, and Tailwind's Vite integration.
 - `src/pages/`, `src/layouts/SiteLayout.astro`, and `src/components/`: custom routes and shared site navigation, footer and theme controls.
 - `src/content.config.ts` and `src/content/`: collection definitions and publishable entries; `src/components/docs/` adapts the Starlight footer.
+- `scripts/sync-docs.ts`, `src/lib/docs-sync.ts`, and its colocated tests: pinned documentation importer and offline integrity check. Use the [maintainer update procedure](../../README.md#updating-technical-documentation) and [publication policy](../content-strategy.md#technical-documentation-publication); never hand-edit the generated snapshot.
 - `src/styles/`, `src/assets/brand/`, and `public/brand/`: semantic tokens, theme mappings and owned copies of the branding assets.
 - `src/lib/theme.ts` and its colocated test: storage, parsing and resolved theme; test real page integration in the browser.
 - `.github/workflows/ci.yml` and `.github/workflows/deploy.yml`: PR gates and static Pages publishing, described in the [maintainer guide](../../README.md#ci-and-production-deployment).

@@ -3,4 +3,5 @@ dist/
 coverage/
 LICENSE
 public/licenses/
+src/content/docs/upstream/*.md
 package-lock.json

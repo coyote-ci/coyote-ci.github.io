@@ -2,7 +2,8 @@
 
 - **Website source and build configuration:** Apache License 2.0; see the root [LICENSE](LICENSE).
 - **Original editorial content:** CC BY 4.0 applies only to original works explicitly designated as such. Follow the [license and attribution terms](https://creativecommons.org/licenses/by/4.0/). Do not infer that all website content is CC BY.
-- **Imported documentation and third-party assets:** Retain the applicable source license, attribution, and notices. The foundation imports no technical documentation. Self-hosted Fontsource packages use SIL Open Font License 1.1; their notices ship with the site: [Space Grotesk](public/licenses/space-grotesk.txt), [Inter](public/licenses/inter.txt), and [IBM Plex Mono](public/licenses/ibm-plex-mono.txt).
+- **Imported technical documentation:** The selected Coyote CI application pages are mechanically adapted under the upstream Apache License 2.0, not CC BY. See the [upstream license copy](public/licenses/coyote-ci-upstream.txt) and the [snapshot lock](docs/upstream-docs.lock.json) for exact source paths and revision. Each page links to its original; retain any applicable upstream notices when approving a new snapshot.
+- **Third-party assets:** Retain the source license, attribution, and notices. Self-hosted Fontsource packages use SIL Open Font License 1.1; their notices ship with the site: [Space Grotesk](public/licenses/space-grotesk.txt), [Inter](public/licenses/inter.txt), and [IBM Plex Mono](public/licenses/ibm-plex-mono.txt).
 - **Branding:** Assets retain their applicable source rights. This document does not grant trademark rights; a formal branding and trademark policy is deferred for maintainer approval.
 
 ## Brand Provenance

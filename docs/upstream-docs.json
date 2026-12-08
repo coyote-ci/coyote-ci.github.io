@@ -1,0 +1,60 @@
+{
+  "repository": "https://github.com/coyote-ci/coyote-ci",
+  "commit": "b34029bb89bf5f4b5756c392e8baef62e0bd079c",
+  "pages": [
+    {
+      "source": "deploy/docs/single-host-compose.md",
+      "slug": "docs/install/docker-compose",
+      "title": "Docker Compose",
+      "description": "Install and maintain Coyote CI on a dedicated Docker host."
+    },
+    {
+      "source": "docs/getting-started.md",
+      "slug": "docs/getting-started",
+      "title": "Your First Build",
+      "description": "Create a project, run a saved job, and verify its log and artifact."
+    },
+    {
+      "source": "docs/guides/jobs-and-pipelines.md",
+      "slug": "docs/guides/jobs-and-pipelines",
+      "title": "Jobs and Pipelines",
+      "description": "Define jobs, put pipelines under review, and configure their execution."
+    },
+    {
+      "source": "docs/guides/builds-and-notifications.md",
+      "slug": "docs/guides/builds-and-notifications",
+      "title": "Builds and Notifications",
+      "description": "Investigate a build failure and choose who receives notifications."
+    },
+    {
+      "source": "docs/guides/artifacts-and-releases.md",
+      "slug": "docs/guides/artifacts-and-releases",
+      "title": "Artifacts and Releases",
+      "description": "Find build outputs, assign versions, move channels, and coordinate releases."
+    },
+    {
+      "source": "docs/reference/pipeline.md",
+      "slug": "docs/reference/pipeline",
+      "title": "Pipeline Language",
+      "description": "Reference for pipeline commands, artifacts, dependencies, and caching."
+    }
+  ],
+  "upstreamLinks": [
+    "backend/README.md",
+    "backend/docs/api-tokens.md",
+    "backend/docs/application-releases.md",
+    "backend/docs/artifact-model.md",
+    "backend/docs/kubernetes-execution.md",
+    "backend/docs/workspace-revisions.md",
+    "deploy/docs/database-migrations.md",
+    "deploy/docs/gcp-cloud-sql-postgres.md",
+    "deploy/docs/gcp-gcs-artifacts.md",
+    "docs/contributing/local-development.md",
+    "docs/guides/agent-workflows.md",
+    "docs/releases.md",
+    "docs/slack-workspace-integration.md",
+    "docs/workspace-helper-capabilities.md"
+  ],
+  "license": "LICENSE",
+  "assets": []
+}
