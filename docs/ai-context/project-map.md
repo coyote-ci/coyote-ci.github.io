@@ -5,4 +5,5 @@
 - `src/content.config.ts` and `src/content/`: collection definitions and publishable entries; `src/components/docs/` adapts the Starlight footer.
 - `src/styles/`, `src/assets/brand/`, and `public/brand/`: semantic tokens, theme mappings and owned copies of the branding assets.
 - `src/lib/theme.ts` and its colocated test: storage, parsing and resolved theme; test real page integration in the browser.
+- `.github/workflows/ci.yml` and `.github/workflows/deploy.yml`: PR gates and static Pages publishing, described in the [maintainer guide](../../README.md#ci-and-production-deployment).
 - `docs/`: maintainer-only material; never put it into a published collection or `public/`.
