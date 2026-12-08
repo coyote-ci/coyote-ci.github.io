@@ -1,0 +1,19 @@
+:root,
+:root[data-theme='light'] {
+  --sl-color-bg: var(--site-background);
+  --sl-color-bg-nav: var(--site-surface);
+  --sl-color-bg-sidebar: var(--site-surface);
+  --sl-color-text: var(--site-text);
+  --sl-color-text-accent: var(--site-accent);
+  --sl-color-hairline: var(--site-border);
+  --sl-color-accent: var(--site-accent);
+  --sl-color-accent-high: var(--site-accent);
+  --sl-color-accent-low: light-dark(#dce8ee, #303d45);
+  --sl-font: var(--site-font-body);
+  --sl-font-mono: var(--site-font-code);
+}
+
+.sl-markdown-content :is(h2, h3, h4),
+#_top {
+  font-family: var(--site-font-heading);
+}

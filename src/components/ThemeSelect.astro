@@ -1,0 +1,69 @@
+<label class="theme-select">
+  <span>Theme</span>
+  <select data-theme-select>
+    <option value="system">System</option>
+    <option value="light">Light</option>
+    <option value="dark">Dark</option>
+  </select>
+</label>
+
+<script>
+  import {
+    parseThemePreference,
+    readThemePreference,
+    resolveTheme,
+    themeMediaQuery,
+    themeStorageKey,
+    writeThemePreference,
+  } from '../lib/theme';
+
+  const getStorage = () => window.localStorage;
+  const system = window.matchMedia(themeMediaQuery);
+  const selects = document.querySelectorAll<HTMLSelectElement>(
+    '[data-theme-select]',
+  );
+  let preference = readThemePreference(getStorage);
+
+  function applyTheme() {
+    document.documentElement.dataset.theme = resolveTheme(
+      preference,
+      system.matches,
+    );
+    for (const select of selects) select.value = preference;
+  }
+
+  for (const select of selects) {
+    select.addEventListener('change', () => {
+      preference = parseThemePreference(select.value);
+      writeThemePreference(getStorage, preference);
+      applyTheme();
+    });
+  }
+  system.addEventListener('change', applyTheme);
+  window.addEventListener('storage', (event) => {
+    if (event.key !== themeStorageKey && event.key !== null) return;
+    preference = readThemePreference(getStorage);
+    applyTheme();
+  });
+  applyTheme();
+</script>
+
+<style>
+  .theme-select {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    color: var(--site-text);
+    font-size: 0.875rem;
+  }
+
+  select {
+    min-height: 2rem;
+    padding: 0.15rem 0.35rem;
+    border: 1px solid var(--site-border-strong);
+    border-radius: var(--site-radius-control);
+    background: var(--site-surface);
+    color: inherit;
+    font: inherit;
+  }
+</style>

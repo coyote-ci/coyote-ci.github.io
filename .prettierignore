@@ -1,0 +1,6 @@
+.astro/
+dist/
+coverage/
+LICENSE
+public/licenses/
+package-lock.json

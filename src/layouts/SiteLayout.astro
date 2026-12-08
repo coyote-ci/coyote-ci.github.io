@@ -1,0 +1,84 @@
+---
+import { Image } from 'astro:assets';
+import emblem from '../assets/brand/coyote-emblem.svg';
+import wordmarkUrl from '../assets/brand/coyote-wordmark.svg?url&no-inline';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteNav from '../components/SiteNav.astro';
+import ThemeInit from '../components/ThemeInit.astro';
+import ThemeSelect from '../components/ThemeSelect.astro';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const pageTitle = title === 'Coyote CI' ? title : `${title} | Coyote CI`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/brand/coyote-monogram.svg" type="image/svg+xml" />
+    <ThemeInit />
+    <title>{pageTitle}</title>
+  </head>
+  <body class="site-shell">
+    <a class="site-skip" href="#main-content">
+      Skip to content
+    </a>
+    <header class="site-header">
+      <div class="site-container flex flex-wrap items-center gap-x-6 gap-y-3 py-3">
+        <a class="site-brand" href="/" aria-label="Coyote CI home">
+          <Image src={emblem} alt="" width={32} height={32} />
+          <span
+            class="wordmark"
+            aria-hidden="true"
+            style={`--wordmark: url('${wordmarkUrl}')`}
+          ></span>
+        </a>
+        <SiteNav />
+        <div class="site-theme">
+          <ThemeSelect />
+        </div>
+      </div>
+    </header>
+    <main id="main-content" class="site-content">
+      <slot />
+    </main>
+    <div class="site-container">
+      <SiteFooter />
+    </div>
+  </body>
+</html>
+
+<style>
+  .site-header {
+    background: var(--site-surface);
+    border-bottom: 1px solid var(--site-border);
+  }
+
+  .site-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .wordmark {
+    display: inline-block;
+    width: 6.8125rem;
+    height: 1.75rem;
+    background: var(--site-accent);
+    mask: var(--wordmark) center / contain no-repeat;
+  }
+
+  .site-theme {
+    margin-inline-start: auto;
+  }
+</style>

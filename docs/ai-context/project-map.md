@@ -1,0 +1,8 @@
+# Website Project Map
+
+- `astro.config.mjs`: static output, canonical origin, Starlight routing and overrides, and Tailwind's Vite integration.
+- `src/pages/`, `src/layouts/SiteLayout.astro`, and `src/components/`: custom routes and shared site navigation, footer and theme controls.
+- `src/content.config.ts` and `src/content/`: collection definitions and publishable entries; `src/components/docs/` adapts the Starlight footer.
+- `src/styles/`, `src/assets/brand/`, and `public/brand/`: semantic tokens, theme mappings and owned copies of the branding assets.
+- `src/lib/theme.ts` and its colocated test: storage, parsing and resolved theme; test real page integration in the browser.
+- `docs/`: maintainer-only material; never put it into a published collection or `public/`.

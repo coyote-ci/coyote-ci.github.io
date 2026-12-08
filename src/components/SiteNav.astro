@@ -1,0 +1,49 @@
+---
+interface Props {
+  label?: string;
+}
+
+const { label = 'Primary' } = Astro.props;
+const links = [
+  ['/', 'Home'],
+  ['/docs/', 'Docs'],
+  ['/blog/', 'Blog'],
+  ['/releases/', 'Releases'],
+  ['/community/', 'Community'],
+  ['https://github.com/coyote-ci/coyote-ci', 'GitHub'],
+];
+---
+
+<nav aria-label={label}>
+  <ul class="flex flex-wrap items-center gap-x-4 gap-y-1">
+    {links.map(([href, text]) => (
+      <li>
+        <a
+          href={href}
+          aria-current={Astro.url.pathname === href ? 'page' : undefined}
+        >
+          {text}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    color: var(--site-text);
+    text-decoration: none;
+  }
+
+  a:hover,
+  a[aria-current='page'] {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+</style>

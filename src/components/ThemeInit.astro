@@ -1,0 +1,20 @@
+---
+import { themeMediaQuery, themeStorageKey } from '../lib/theme';
+---
+
+<script define:vars={{ themeMediaQuery, themeStorageKey }}>
+  (() => {
+    let preference;
+    try {
+      preference = window.localStorage.getItem(themeStorageKey);
+    } catch {
+      preference = null;
+    }
+    document.documentElement.dataset.theme =
+      preference === 'light' || preference === 'dark'
+        ? preference
+        : window.matchMedia(themeMediaQuery).matches
+          ? 'dark'
+          : 'light';
+  })();
+</script>
