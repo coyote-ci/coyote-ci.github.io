@@ -1,12 +1,26 @@
+import { URL } from 'node:url';
 import starlight from '@astrojs/starlight';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'astro/config';
+import { blogTables } from './src/lib/blog-markdown.ts';
 
 export default defineConfig({
   site: 'https://coyote-ci.com',
   output: 'static',
   trailingSlash: 'always',
   integrations: [
+    {
+      name: 'coyote-blog-tables',
+      hooks: {
+        'astro:config:setup': ({ config }) => {
+          const processor = config.markdown.processor;
+          if (processor.name !== 'satteri') return;
+          processor.options.hastPlugins.push(
+            blogTables(new URL('content/blog/', config.srcDir)),
+          );
+        },
+      },
+    },
     starlight({
       title: 'Coyote CI',
       description: 'Documentation for Coyote CI.',
@@ -55,5 +69,12 @@ export default defineConfig({
       ],
     }),
   ],
-  vite: { plugins: [tailwindcss()] },
+  vite: {
+    plugins: [tailwindcss()],
+    define: {
+      'import.meta.env.BLOG_BUILD_DATE': JSON.stringify(
+        new Date().toISOString().slice(0, 10),
+      ),
+    },
+  },
 });

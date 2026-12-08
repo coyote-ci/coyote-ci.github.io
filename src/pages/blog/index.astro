@@ -1,11 +1,106 @@
 ---
+import { getCollection } from 'astro:content';
 import SiteLayout from '../../layouts/SiteLayout.astro';
+import {
+  articlePath,
+  blogDescription,
+  feedPath,
+  feedTitle,
+  formatPublicationDate,
+  selectPublished,
+} from '../../lib/blog.ts';
+
+const articles = selectPublished(
+  await getCollection('blog'),
+  import.meta.env.BLOG_BUILD_DATE,
+);
 ---
 
-<SiteLayout
-  title="Blog"
-  description="Engineering notes from the Coyote CI project."
->
-  <h1>Engineering blog</h1>
-  <p>No articles published yet.</p>
+<SiteLayout title="Engineering Blog" description={blogDescription}>
+  <link
+    slot="head"
+    rel="alternate"
+    type="application/rss+xml"
+    title={feedTitle}
+    href={new URL(feedPath, Astro.site)}
+  />
+  <header class="site-reading blog-header">
+    <h1>Notes from the build.</h1>
+    <p>{blogDescription}</p>
+    <a href={feedPath}>Subscribe via RSS</a>
+  </header>
+
+  {articles.length === 0 ? (
+    <p class="empty">No articles published yet.</p>
+  ) : (
+    <ol
+      class="site-reading article-list"
+      role="list"
+      aria-label="Published articles"
+    >
+      {articles.map(({ data }) => (
+        <li>
+          <h2>
+            <a href={articlePath(data.slug)}>{data.title}</a>
+          </h2>
+          <p class="byline">
+            {data.author} ·{' '}
+            <time datetime={data.publishedAt}>
+              {formatPublicationDate(data.publishedAt)}
+            </time>
+          </p>
+          <p class="summary">{data.description}</p>
+          {data.tags.length > 0 && (
+            <ul class="tags" role="list" aria-label="Tags">
+              {data.tags.map((tag) => (
+                <li>{tag}</li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))}
+    </ol>
+  )}
 </SiteLayout>
+
+<style>
+  .blog-header {
+    margin-block-end: 2rem;
+  }
+  .empty,
+  .article-list > li {
+    border-block-start: 1px solid var(--site-border);
+  }
+  .empty,
+  .article-list > li {
+    padding-block: 1.5rem;
+  }
+  .article-list,
+  .tags {
+    padding: 0;
+    list-style: none;
+  }
+  .article-list > li,
+  .tags > li,
+  h2 {
+    margin-block-start: 0;
+  }
+  .article-list {
+    overflow-wrap: anywhere;
+  }
+  .byline,
+  .tags,
+  .empty {
+    color: var(--site-text-muted);
+  }
+  .byline,
+  .summary {
+    margin-block-end: 0.5rem;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    margin: 0;
+  }
+</style>

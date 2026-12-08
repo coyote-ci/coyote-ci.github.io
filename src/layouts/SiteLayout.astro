@@ -29,6 +29,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="icon" href="/brand/coyote-monogram.svg" type="image/svg+xml" />
     <ThemeInit />
     <title>{pageTitle}</title>
+    <slot name="head" />
   </head>
   <body class="site-shell">
     <a class="site-skip" href="#main-content">

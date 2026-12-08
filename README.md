@@ -28,6 +28,11 @@ Run `npm run format` to apply formatting. Name JavaScript and TypeScript tests `
 
 See [architecture](docs/architecture.md), [content ownership](docs/content-strategy.md), and [licensing](LICENSING.md).
 
+## Writing for the engineering blog
+
+Use the [article template and publication policy](docs/content-strategy.md#engineering-blog).
+Before review, run `npm run check`, `npm run build`, and `npm run preview` to check `/blog/`, the article, and `/blog/rss.xml` in the production preview. Use a temporary standalone copy when testing with article fixtures.
+
 ## Updating technical documentation
 
 Make technical corrections in the application repository. In this checkout, update the [publication manifest](docs/upstream-docs.json) to an approved full commit SHA and update its explicit page or link allowlist as needed. Review new entries against the [publication policy](docs/content-strategy.md). When the pin changes, update the source and upstream links on the website-owned `/docs/` landing page as part of the same review.
