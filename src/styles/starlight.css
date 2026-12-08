@@ -13,7 +13,39 @@
   --sl-font-mono: var(--site-font-code);
 }
 
-.sl-markdown-content :is(h2, h3, h4),
+.sl-markdown-content :is(h2, h3, h4, h5, h6),
+.site-title,
 #_top {
   font-family: var(--site-font-heading);
+}
+
+.site-title {
+  color: var(--site-accent);
+}
+
+#starlight__sidebar:popover-open {
+  background-color: var(--site-surface);
+}
+
+#starlight__sidebar a:not([aria-current]):hover {
+  background-color: var(--site-interactive-surface);
+}
+
+site-search button[data-open-modal] {
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  border-radius: var(--site-radius-control);
+  color: var(--site-text);
+}
+
+@media (min-width: 50rem) {
+  site-search button[data-open-modal] {
+    border-color: var(--site-border-strong);
+    background-color: var(--site-surface);
+  }
+}
+
+site-search button[data-open-modal]:hover:not(:disabled) {
+  border-color: var(--site-border-strong);
+  background-color: var(--site-interactive-surface);
 }

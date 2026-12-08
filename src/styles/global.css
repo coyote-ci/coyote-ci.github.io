@@ -17,24 +17,140 @@
   font: 1rem / 1.65 var(--site-font-body);
 }
 
-.site-container,
-.site-content {
+.site-container {
+  --site-gutter: 1rem;
   max-width: 72rem;
-  width: calc(100% - 2rem);
+  width: calc(100% - 2 * var(--site-gutter));
   margin-inline: auto;
+}
+
+.site-reading,
+:where(.site-content, .site-prose) > :is(p, ul, ol, blockquote) {
+  max-inline-size: 68ch;
+}
+
+.site-section {
+  padding-block: 2rem;
 }
 
 .site-content {
   flex: 1;
-  padding-block: 4rem;
 }
 
-.site-content h1 {
-  font: 700 2.5rem / 1.15 var(--site-font-heading);
+:where(.site-content, .site-prose) :is(h1, h2, h3, h4, h5, h6) {
+  margin-block: 1.5rem 0.5rem;
+  font-family: var(--site-font-heading);
+  font-weight: 700;
+  line-height: 1.2;
 }
 
-.site-content a {
+:where(.site-content, .site-prose) h1 {
+  margin-block: 0 1rem;
+  font-size: 2rem;
+  line-height: 1.15;
+}
+
+:where(.site-content, .site-prose) h2 {
+  font-size: 1.5rem;
+}
+
+:where(.site-content, .site-prose) h3 {
+  font-size: 1.25rem;
+}
+
+:where(.site-content, .site-prose) :is(h4, h5, h6) {
+  font-size: 1rem;
+}
+
+@media (min-width: 48rem) {
+  .site-container {
+    --site-gutter: 1.5rem;
+  }
+
+  .site-section {
+    padding-block: 4rem;
+  }
+
+  :where(.site-content, .site-prose) h1 {
+    font-size: 2.5rem;
+  }
+
+  :where(.site-content, .site-prose) h2 {
+    font-size: 1.75rem;
+  }
+}
+
+:where(.site-content, .site-prose) :is(p, ul, ol, pre) {
+  margin-block: 0 1rem;
+}
+
+:where(.site-content, .site-prose) :is(ul, ol) {
+  padding-inline-start: 1.5rem;
+}
+
+:where(.site-content, .site-prose) li + li {
+  margin-block-start: 0.25rem;
+}
+
+:where(.site-content, .site-prose) li :is(ul, ol) {
+  margin-block: 0.25rem 0;
+}
+
+:where(.site-content, .site-prose) a {
   color: var(--site-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+:where(.site-content, .site-prose) a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:where(.site-content, .site-prose) :is(code, pre, kbd, samp) {
+  font: 0.875rem / 1.6 var(--site-font-code);
+}
+
+:where(.site-content, .site-prose) :not(pre) > code {
+  padding: 0.125rem 0.25rem;
+  border-radius: var(--site-radius-control);
+  background: var(--site-surface);
+  overflow-wrap: anywhere;
+}
+
+:where(.site-content, .site-prose) pre {
+  max-inline-size: 100%;
+  overflow: auto;
+  padding: 1rem;
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius-panel);
+  background: var(--site-surface);
+}
+
+:where(.site-content, .site-prose) pre code {
+  font: inherit;
+}
+
+.site-table-scroll {
+  max-inline-size: 100%;
+  margin-block-end: 1rem;
+  overflow-x: auto;
+}
+
+.site-table-scroll table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.site-table-scroll :is(th, td) {
+  padding: 0.5rem 0.75rem;
+  border-block-end: 1px solid var(--site-border);
+  text-align: start;
+  vertical-align: top;
+}
+
+.site-table-scroll th {
+  background: var(--site-surface);
+  font-weight: 700;
 }
 
 .site-skip {
@@ -53,4 +169,10 @@
 :focus-visible {
   outline: 2px solid var(--site-focus);
   outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
 }
