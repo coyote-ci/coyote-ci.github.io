@@ -1,14 +1,356 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
+
+const repository = 'https://github.com/coyote-ci/coyote-ci';
+const gettingStarted = `${repository}/blob/main/docs/getting-started.md`;
+const agentWorkflow = `${repository}/blob/main/docs/guides/agent-workflows.md`;
 ---
 
 <SiteLayout
-  title="Coyote CI"
-  description="An independent, self-hosted CI and artifact platform."
+  title="Open-source CI and artifact management"
+  description="Coyote CI is a self-hosted, open-source platform for distributed builds, agent workflows, and versioned artifacts."
 >
-  <h1>Coyote CI</h1>
-  <p>
-    An open-source, self-hosted continuous integration and artifact platform.
-  </p>
-  <a href="/docs/">Read the documentation</a>
+  <div class="hero site-prose">
+    <p class="eyebrow">Open source &middot; Self-hosted &middot; Apache 2.0</p>
+    <h1>Continuous integration, rethought.</h1>
+    <p class="hero-lead">
+      A distributed CI and artifact management platform built for engineers and
+      agents.
+    </p>
+    <div class="actions">
+      <a class="primary-action" href={gettingStarted}>
+        Run your first build
+      </a>
+      <a class="secondary-action" href={repository}>
+        View on GitHub
+      </a>
+    </div>
+  </div>
+
+  <section class="pillar site-section site-prose">
+    <div class="site-reading">
+      <h2>Distributed by design</h2>
+      <p class="section-lead">
+        Scale execution independently of the control plane.
+      </p>
+      <p>
+        Coyote separates build execution from orchestration, with durable
+        workflow state and independently scalable workers. Persistent state and
+        worker leases provide a foundation for recovery and horizontal scaling
+        of execution.
+      </p>
+      <p>
+        The documented Helm/Kubernetes and single-host Docker Compose setups
+        start with one API server. Adding workers does not make the API or
+        database highly available.
+      </p>
+    </div>
+    <figure aria-labelledby="execution-caption">
+      <div class="topology" aria-hidden="true">
+        <div class="diagram-label">One API server</div>
+        <span class="connector"></span>
+        <div class="diagram-label state">PostgreSQL execution state</div>
+        <div class="worker-lanes">
+          <div>
+            <span class="connector"></span>
+            <div class="diagram-label">Worker A</div>
+            <span class="connector"></span>
+            <div class="diagram-label">Execution job</div>
+          </div>
+          <div>
+            <span class="connector"></span>
+            <div class="diagram-label">Worker B</div>
+            <span class="connector"></span>
+            <div class="diagram-label">Execution job</div>
+          </div>
+        </div>
+      </div>
+      <figcaption id="execution-caption">
+        Simplified Kubernetes execution topology. One API server and independent
+        workers share durable state in PostgreSQL. Workers claim eligible work
+        and launch Kubernetes Jobs; actual concurrency depends on eligible work
+        and infrastructure capacity.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="pillar site-section site-prose">
+    <div class="site-reading">
+      <h2>Built for engineers. Ready for agents.</h2>
+      <p class="section-lead">
+        CI should be part of the development loop, not a destination outside it.
+      </p>
+      <p>
+        Engineers and coding agents can use the scoped CLI to run saved jobs on
+        Git refs, check status and logs, and download artifacts. An optional,
+        read-only MCP endpoint provides context for investigating builds and
+        failures. It does not start builds or download artifact bytes.
+      </p>
+      <p>No embedded LLM. No required AI service.</p>
+    </div>
+    <div class="cli-example">
+      <p class="eyebrow" id="cli-label">
+        Run a saved job on a Git ref
+      </p>
+      <pre
+        role="region"
+        aria-labelledby="cli-label"
+        tabindex="0"
+      ><code>coyote job run Proof --project demo --ref main --yes --json</code></pre>
+      <p>
+        Requires a configured CLI and a saved <code>Proof</code> job in the
+        <code>demo</code> project.{' '}
+        <a href={agentWorkflow}>Read the agent workflow</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="pillar site-section site-prose">
+    <div class="site-reading">
+      <h2>Artifacts at the core</h2>
+      <p class="section-lead">A build is an event. An artifact is an asset.</p>
+      <p>
+        Coyote gives artifacts a lifecycle independent of the builds that
+        produce them. Trace outputs to their source, publish immutable versions,
+        and use channels to control which versions consumers follow.
+      </p>
+      <p>
+        A configured consumer job can run after the producer reaches a terminal
+        state if an artifact publication matches the producer job and exact
+        artifact path in the same project. Uploading bytes or moving a channel
+        does not trigger a run.
+      </p>
+    </div>
+    <figure aria-labelledby="lineage-caption">
+      <div class="lineage" aria-hidden="true">
+        <div class="version-track">
+          <div>
+            <div class="diagram-label">Source revision A</div>
+            <span class="connector"></span>
+            <div class="diagram-label">Build A</div>
+            <span class="connector"></span>
+            <div class="diagram-label">Version v1.2.0</div>
+          </div>
+          <div>
+            <div class="diagram-label">Source revision B</div>
+            <span class="connector"></span>
+            <div class="diagram-label">Build B</div>
+            <span class="connector"></span>
+            <div class="diagram-label selected-version">Version v1.3.0</div>
+          </div>
+        </div>
+        <div class="channel-pointer">
+          <span class="connector"></span>
+          <div class="diagram-label">Channel: stable</div>
+        </div>
+      </div>
+      <figcaption id="lineage-caption">
+        Example artifact lineage: immutable versions v1.2.0 and v1.3.0 trace to
+        their respective builds and source revisions. The stable channel points
+        to v1.3.0 and can move without changing either version or triggering a
+        job.
+      </figcaption>
+    </figure>
+  </section>
+
+  <section class="closing site-section site-prose">
+    <h2>Open source. By design.</h2>
+    <p class="section-lead">
+      Your infrastructure. Your builds. Your artifacts.
+    </p>
+    <p>
+      Coyote CI is self-hosted and released under the Apache License 2.0.
+      <a href={repository}>Explore the source</a>,{' '}
+      <a href={gettingStarted}>run your first build</a>, or help improve the
+      project through the{' '}
+      <a href={`${repository}/blob/main/CONTRIBUTING.md`}>contribution guide</a>{' '}
+      and <a href={`${repository}/issues`}>GitHub Issues</a>.
+    </p>
+  </section>
 </SiteLayout>
+
+<style>
+  .hero {
+    padding-block: 0.5rem 2rem;
+  }
+
+  .eyebrow {
+    color: var(--site-text-muted);
+    font: 0.875rem / 1.6 var(--site-font-code);
+  }
+
+  .hero h1 {
+    max-inline-size: 17ch;
+    font-size: 2.5rem;
+    line-height: 1.05;
+    text-wrap: balance;
+  }
+
+  .hero-lead {
+    max-inline-size: 39ch;
+    font-size: 1.125rem;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin-block-start: 1.5rem;
+  }
+
+  .actions a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 2.75rem;
+    padding-inline: 0.75rem;
+    border: 1px solid transparent;
+    border-radius: var(--site-radius-control);
+    font-weight: 650;
+    text-decoration: none;
+  }
+
+  a.primary-action {
+    border-color: var(--site-accent);
+    background: var(--site-accent);
+    color: var(--site-background);
+  }
+
+  a.secondary-action {
+    border-color: var(--site-border-strong);
+  }
+
+  .actions a:hover {
+    background: var(--site-interactive-surface);
+    color: var(--site-accent);
+    text-decoration: underline;
+  }
+
+  .pillar,
+  .closing {
+    border-block-start: 1px solid var(--site-border);
+  }
+
+  .pillar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  h2 {
+    margin-block-start: 0;
+  }
+
+  .section-lead {
+    font: 600 1.25rem / 1.4 var(--site-font-heading);
+  }
+
+  .pillar p:last-child,
+  .closing p:last-child {
+    margin-block-end: 0;
+  }
+
+  figure {
+    margin: 0;
+  }
+
+  figcaption,
+  .cli-example > p:last-child {
+    color: var(--site-text-muted);
+    font-size: 0.875rem;
+  }
+
+  figcaption {
+    margin-block-start: 0.75rem;
+  }
+
+  .topology,
+  .lineage {
+    max-inline-size: 30rem;
+  }
+
+  .diagram-label {
+    padding: 0.5rem;
+    border: 1px solid var(--site-border-strong);
+    border-radius: var(--site-radius-control);
+    background: var(--site-surface);
+    text-align: center;
+    font: 0.875rem / 1.4 var(--site-font-code);
+  }
+
+  .state,
+  .selected-version {
+    border-color: var(--site-accent);
+    color: var(--site-accent);
+  }
+
+  .connector {
+    display: block;
+    inline-size: 0;
+    block-size: 0.75rem;
+    margin-inline: auto;
+    border-inline-start: 1px solid var(--site-border-strong);
+  }
+
+  .worker-lanes,
+  .version-track,
+  .channel-pointer {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 0.5rem;
+  }
+
+  .channel-pointer > * {
+    grid-column: 2;
+  }
+
+  .channel-pointer .connector {
+    block-size: 1rem;
+    border-inline-start-style: dashed;
+  }
+
+  .cli-example pre {
+    margin-block-end: 0.5rem;
+  }
+
+  @media (max-width: 22rem) {
+    .hero {
+      padding-block: 0 1rem;
+    }
+
+    .hero h1 {
+      font-size: 2.25rem;
+    }
+
+    .actions {
+      margin-block-start: 1rem;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .hero {
+      padding-block: 1.5rem 4rem;
+    }
+
+    .hero h1 {
+      max-inline-size: 21ch;
+      font-size: 4.5rem;
+    }
+
+    .hero-lead {
+      font-size: 1.25rem;
+    }
+
+    .pillar {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+      gap: 4rem;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .actions a {
+      border-color: LinkText;
+      text-decoration: underline;
+    }
+  }
+</style>
