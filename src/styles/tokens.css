@@ -1,0 +1,26 @@
+:root {
+  color-scheme: light dark;
+  --site-background: light-dark(#f6f1e6, #1e1a17);
+  --site-surface: light-dark(#fbf8f2, #2a2521);
+  --site-text: light-dark(#2f3540, #eae3d8);
+  --site-text-muted: light-dark(#5f6773, #bdb4a8);
+  --site-brand: light-dark(#8fb5d6, #7fa8c6);
+  --site-accent: light-dark(#315d7d, #a3c6df);
+  --site-warm-neutral: light-dark(#cbbba3, #6b5748);
+  --site-border: light-dark(#ded7ca, #453d36);
+  --site-border-strong: light-dark(#837e73, #888078);
+  --site-focus: light-dark(#236897, #9bc9ef);
+  --site-radius-control: 4px;
+  --site-radius-panel: 6px;
+  --site-font-heading: 'Space Grotesk Variable', ui-sans-serif, sans-serif;
+  --site-font-body: 'Inter Variable', ui-sans-serif, sans-serif;
+  --site-font-code: 'IBM Plex Mono', ui-monospace, monospace;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

@@ -1,0 +1,56 @@
+@layer base, starlight, theme, components, utilities;
+@import '@astrojs/starlight-tailwind';
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import '@fontsource-variable/space-grotesk/wght.css';
+@import '@fontsource-variable/inter/wght.css';
+@import '@fontsource/ibm-plex-mono/latin-400.css';
+@import './tokens.css';
+
+.site-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--site-background);
+  color: var(--site-text);
+  font: 1rem / 1.65 var(--site-font-body);
+}
+
+.site-container,
+.site-content {
+  max-width: 72rem;
+  width: calc(100% - 2rem);
+  margin-inline: auto;
+}
+
+.site-content {
+  flex: 1;
+  padding-block: 4rem;
+}
+
+.site-content h1 {
+  font: 700 2.5rem / 1.15 var(--site-font-heading);
+}
+
+.site-content a {
+  color: var(--site-accent);
+}
+
+.site-skip {
+  position: fixed;
+  z-index: 2;
+  inset: 0.5rem auto auto 0.5rem;
+  padding: 0.35rem 0.75rem;
+  background: var(--site-surface);
+  color: var(--site-accent);
+}
+
+.site-skip:not(:focus) {
+  clip-path: inset(50%);
+}
+
+:focus-visible {
+  outline: 2px solid var(--site-focus);
+  outline-offset: 2px;
+}
