@@ -13,7 +13,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "lint": "eslint .",
-    "check": "astro check",
+    "check": "npm run docs:sync -- --check && astro check",
+    "docs:sync": "node scripts/sync-docs.ts",
     "test": "node --test \"src/**/*.{test,spec}.{js,cjs,mjs,ts,cts,mts}\"",
     "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=\"src/**/*.{js,cjs,mjs,ts,cts,mts}\" --test-coverage-exclude=\"src/**/*.{test,spec,d}.{js,cjs,mjs,ts,cts,mts}\" --test-coverage-lines=80 \"src/**/*.{test,spec}.{js,cjs,mjs,ts,cts,mts}\"",
     "build": "astro build",
@@ -33,12 +34,18 @@
   "devDependencies": {
     "@astrojs/check": "0.9.12",
     "@eslint/js": "10.0.1",
+    "@types/mdast": "4.0.4",
     "@types/node": "^24.0.0",
     "eslint": "10.16.0",
     "eslint-plugin-astro": "3.2.3",
+    "github-slugger": "2.0.0",
     "prettier": "^3.5.3",
     "prettier-plugin-astro": "1.1.2",
+    "remark-gfm": "4.0.1",
+    "remark-parse": "11.0.0",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.75.0"
+    "typescript-eslint": "8.75.0",
+    "unified": "11.0.5",
+    "yaml": "2.9.1"
   }
 }

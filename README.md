@@ -28,6 +28,20 @@ Run `npm run format` to apply formatting. Name JavaScript and TypeScript tests `
 
 See [architecture](docs/architecture.md), [content ownership](docs/content-strategy.md), and [licensing](LICENSING.md).
 
+## Updating technical documentation
+
+Make technical corrections in the application repository. In this checkout, update the [publication manifest](docs/upstream-docs.json) to an approved full commit SHA and update its explicit page or link allowlist as needed. Review new entries against the [publication policy](docs/content-strategy.md). When the pin changes, update the source and upstream links on the website-owned `/docs/` landing page as part of the same review.
+
+```sh
+npm run docs:sync -- --dry-run
+npm run docs:sync
+npm run docs:sync -- --check
+```
+
+Dry-run fetches and validates the pin without writing to the website checkout. Sync writes the generated snapshot, license and lock; review all three in the same diff. Check verifies the committed snapshot offline and runs as part of `npm run check` before Astro type checking. Do not edit generated Markdown, the imported license, or the lock by hand.
+
+If source validation fails, correct the manifest or select a corrected upstream revision; the current snapshot is left intact. If integrity checks report missing, edited, or unexpected files, inspect the diff, preserve any work, and restore the affected generated files and lock to the last known-good snapshot before retrying. Do not delete the lock to force a sync. After an interrupted write, recover the same way.
+
 ## CI and production deployment
 
 [Website CI](.github/workflows/ci.yml) runs the validation suite on pull requests targeting `main`, including forks, and cancels older runs for the same pull request. The required GitHub Actions check is **Website validation**.
