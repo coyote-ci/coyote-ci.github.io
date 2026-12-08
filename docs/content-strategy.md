@@ -1,11 +1,17 @@
 # Content Strategy
 
-| Section               | Source of truth                                                                                  |
-| --------------------- | ------------------------------------------------------------------------------------------------ |
-| `/` and `/community/` | Website-owned copy and curated links.                                                            |
-| `/docs/`              | Website-owned entry point; technical documentation is maintained in `coyote-ci/coyote-ci`.       |
-| `/blog/`              | Original website Markdown under `src/content/blog/`.                                             |
-| `/releases/`          | Published GitHub Releases in `coyote-ci/coyote-ci`; link to them until ingestion is implemented. |
+| Section               | Source of truth                                                                                |
+| --------------------- | ---------------------------------------------------------------------------------------------- |
+| `/` and `/community/` | Website-owned copy and curated links.                                                          |
+| `/docs/`              | Website-owned entry point; technical documentation is maintained in `coyote-ci/coyote-ci`.     |
+| `/blog/`              | Original website Markdown under `src/content/blog/`.                                           |
+| `/releases/`          | Published GitHub Releases in `coyote-ci/coyote-ci`, indexed from a generated website snapshot. |
+
+## Software Releases
+
+[GitHub Releases](https://github.com/coyote-ci/coyote-ci/releases) owns release status, notes, assets, and checksums. The website owns presentation and commits only the [generated metadata snapshot](../src/data/releases.json), not notes or downloads. Feature GitHub's designated latest stable release, when present; list the remaining published releases by publication time and label prereleases. Do not infer releases from source tags or substitute a prerelease or a different stable release for a missing latest designation.
+
+Use the [maintainer refresh procedure](../README.md#refreshing-software-releases) after a release is published, edited, or withdrawn. The website snapshot can lag GitHub between refreshes and deployments. The approved documentation source revision is independent of the application release and does not establish release compatibility. Use the selected release's notes for its installation instructions and assets.
 
 ## Engineering blog
 

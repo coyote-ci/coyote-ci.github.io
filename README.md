@@ -33,6 +33,19 @@ See [architecture](docs/architecture.md), [content ownership](docs/content-strat
 Use the [article template and publication policy](docs/content-strategy.md#engineering-blog).
 Before review, run `npm run check`, `npm run build`, and `npm run preview` to check `/blog/`, the article, and `/blog/rss.xml` in the production preview. Use a temporary standalone copy when testing with article fixtures.
 
+## Refreshing software releases
+
+After an [upstream release change](https://github.com/coyote-ci/coyote-ci/releases), regenerate the [release snapshot](src/data/releases.json) and review the diff, especially any unexpected removals or change in latest designation:
+
+```sh
+npm run releases:sync
+git diff -- src/data/releases.json
+npm run releases:sync -- --check
+npm run check
+```
+
+Refresh needs public GitHub access but no credentials. The offline snapshot check also runs in `npm run check`. Do not edit the generated file by hand. A failed refresh leaves the previous snapshot in place; resolve the reported error (or wait for a rate limit to reset) and retry. To recover from a bad snapshot, restore just that file from a known-good revision (`git restore --source="$KNOWN_GOOD_COMMIT" -- src/data/releases.json`, with `KNOWN_GOOD_COMMIT` set to that revision), then revalidate before refreshing. See [release publication policy](docs/content-strategy.md#software-releases).
+
 ## Updating technical documentation
 
 Make technical corrections in the application repository. In this checkout, update the [publication manifest](docs/upstream-docs.json) to an approved full commit SHA and update its explicit page or link allowlist as needed. Review new entries against the [publication policy](docs/content-strategy.md). When the pin changes, update the source and upstream links on the website-owned `/docs/` landing page as part of the same review.
