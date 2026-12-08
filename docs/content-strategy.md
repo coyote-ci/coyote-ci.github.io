@@ -4,10 +4,32 @@
 | --------------------- | ------------------------------------------------------------------------------------------------ |
 | `/` and `/community/` | Website-owned copy and curated links.                                                            |
 | `/docs/`              | Website-owned entry point; technical documentation is maintained in `coyote-ci/coyote-ci`.       |
-| `/blog/`              | Original website Markdown/MDX under `src/content/blog/`.                                         |
+| `/blog/`              | Original website Markdown under `src/content/blog/`.                                             |
 | `/releases/`          | Published GitHub Releases in `coyote-ci/coyote-ci`; link to them until ingestion is implemented. |
 
-The blog schema requires title, description, publication date (`publishedAt`), author and a URL-safe slug, with tags and draft status. The foundation ships no posts and no article routes. When articles are rendered, filter drafts from production pages, listings, feeds, and search. Drafts committed to a public repository are not confidential even when the build excludes them.
+## Engineering blog
+
+Create a `.md` file under `src/content/blog/`. Use this frontmatter template, replacing the example values:
+
+```yaml
+---
+title: 'Article title'
+description: 'A short, plain-text summary.'
+author: 'Display byline'
+publishedAt: 'YYYY-MM-DD'
+slug: article-slug
+tags: []
+draft: true
+---
+```
+
+Start body headings at H2; the layout supplies the H1. Give local images meaningful alt text unless they are decorative. Use a concise byline, not contact information. `title`, `description`, `author`, `publishedAt`, and `slug` are required. Tags are optional; leaving out `draft` keeps the article unpublished.
+
+To publish, explicitly set `draft: false` and use a real, quoted calendar date on or before the build's UTC date. Future-dated articles need another build on or after that date; publication is not scheduled. Development uses the same rules with the date captured when the dev server starts. Use a unique lowercase, hyphenated ASCII slug across all entries, including drafts, and keep it unchanged after publication: it owns the `/blog/<slug>/` URL regardless of the filename.
+
+Only published articles receive routes and appear in the index, RSS, or public metadata. The index and feed order articles newest first, breaking same-day ties by ascending slug. `/blog/rss.xml` publishes descriptions and canonical links, not full article bodies. Draft visibility is not a confidentiality control: anyone can read committed drafts in this public repository.
+
+Follow [the licensing policy](../LICENSING.md). CC BY 4.0 applies only to original works explicitly designated as such. Get approval for that designation before adding a license notice and creator attribution, and retain applicable notices for third-party material.
 
 ## Technical Documentation Publication
 

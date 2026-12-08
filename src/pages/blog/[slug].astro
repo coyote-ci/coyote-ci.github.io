@@ -1,0 +1,114 @@
+---
+import { getCollection, render } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import {
+  blogPath,
+  feedPath,
+  feedTitle,
+  formatPublicationDate,
+  selectPublished,
+} from '../../lib/blog.ts';
+
+export async function getStaticPaths() {
+  const articles = selectPublished(
+    await getCollection('blog'),
+    import.meta.env.BLOG_BUILD_DATE,
+  );
+  return articles.map((article) => ({
+    params: { slug: article.data.slug },
+    props: { article },
+  }));
+}
+
+interface Props {
+  article: CollectionEntry<'blog'>;
+}
+
+const { article } = Astro.props;
+const { data } = article;
+const { Content } = await render(article);
+---
+
+<SiteLayout title={data.title} description={data.description}>
+  <link
+    slot="head"
+    rel="alternate"
+    type="application/rss+xml"
+    title={feedTitle}
+    href={new URL(feedPath, Astro.site)}
+  />
+  <a class="back" href={blogPath}>
+    Back to the blog
+  </a>
+  <article aria-labelledby="article-title">
+    <header class="site-reading article-header">
+      <h1 id="article-title">{data.title}</h1>
+      <p class="byline">
+        {data.author} ·{' '}
+        <time datetime={data.publishedAt}>
+          {formatPublicationDate(data.publishedAt)}
+        </time>
+      </p>
+      {data.tags.length > 0 && (
+        <ul class="tags" role="list" aria-label="Tags">
+          {data.tags.map((tag) => (
+            <li>{tag}</li>
+          ))}
+        </ul>
+      )}
+    </header>
+    <div class="site-prose article-body">
+      <Content />
+    </div>
+  </article>
+</SiteLayout>
+
+<style>
+  .back {
+    display: inline-block;
+    margin-block-end: 1.5rem;
+  }
+  article {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+  .article-header {
+    padding-block-end: 1.5rem;
+    margin-block-end: 1.5rem;
+    border-block-end: 1px solid var(--site-border);
+  }
+  .byline,
+  .tags {
+    color: var(--site-text-muted);
+    margin-block-end: 0;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 0.75rem;
+    list-style: none;
+    margin-block-start: 0.5rem;
+    padding: 0;
+  }
+  .tags > li {
+    margin: 0;
+  }
+  .article-body :global(blockquote) {
+    margin: 0 0 1rem;
+    padding-inline-start: 1rem;
+    border-inline-start: 2px solid var(--site-border-strong);
+  }
+  .article-body :global(img) {
+    max-inline-size: 100%;
+    block-size: auto;
+  }
+  .article-body :global(pre),
+  .article-body :global(.site-table-scroll) {
+    overflow-wrap: normal;
+  }
+  .article-body :global(th),
+  .article-body :global(td) {
+    min-inline-size: 8rem;
+  }
+</style>
