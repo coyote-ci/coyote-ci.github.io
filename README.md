@@ -62,9 +62,11 @@ If source validation fails, correct the manifest or select a corrected upstream 
 
 ## CI and production deployment
 
-[Website CI](.github/workflows/ci.yml) runs the validation suite on pull requests targeting `main`, including forks, and cancels older runs for the same pull request. The required GitHub Actions check is **Website validation**.
+### GitHub Actions
 
-[Deploy website to GitHub Pages](.github/workflows/deploy.yml) runs on pushes to `main` and can be dispatched manually from `main` in the Actions tab. It runs the same suite on the production commit, uploads only `dist/`, then publishes that run's artifact in a separate job. Follow the `github-pages` environment link for the deployment URL. Production runs are serialized: an active run finishes, and a new pending run replaces any older pending run. No generated branch or production Node runtime is used.
+[Website CI](.github/workflows/ci.yml) runs the validation suite on pull requests targeting `main`, including forks, and cancels older runs for the same pull request. **Website validation** is the GitHub Actions check intended to be required on `main`.
+
+[Deploy website to GitHub Pages](.github/workflows/deploy.yml) is the only production publisher. It runs on pushes to `main` and can be dispatched manually from `main` in the Actions tab. It runs the same suite on the production commit, uploads only `dist/`, then publishes that run's artifact in a separate job. Follow the `github-pages` environment link for the deployment URL. Production runs are serialized: an active run finishes, and a new pending run replaces any older pending run. No generated branch or production Node runtime is used.
 
 ### First-time GitHub configuration
 
@@ -80,4 +82,24 @@ If source validation fails, correct the manifest or select a corrected upstream 
 - Verify valid HTTPS on both hosts and check that `www` redirects to the apex and HTTP redirects to HTTPS. Confirm **Enforce HTTPS** in Pages settings; certificate approval alone does not verify enforcement. If GitHub's DNS check still disagrees with authoritative and public answers, record the results and escalate rather than assuming propagation or changing settings to retry.
 - Smoke-test `/`, `/docs/`, `/blog/`, `/releases/`, and `/community/` at the deployed URL. Check assets and Pagefind in a browser, and confirm that internal maintainer docs are not published.
 
-The future plan is for Coyote CI to build versioned website artifacts. Keep a supported GitHub Pages publishing step for an approved artifact; the current workflows build and publish entirely in GitHub Actions.
+### Coyote artifact builds
+
+The [Coyote pipeline](.coyote/pipeline.yml) runs the same validation and static build in a pinned Node image, then declares `website.tar.gz` for native artifact collection. It has no production deployment authority. The workflow below describes current Coyote capabilities; the deployed version, worker isolation, and artifact collection and storage access must be verified before the first authorized live run.
+
+1. Select or create a scoped project (suggested: `coyote-ci-website`) and a saved job (suggested: `website`). Select **File in repository**, use `https://github.com/coyote-ci/coyote-ci.github.io.git`, and set the pipeline path to `.coyote/pipeline.yml` explicitly. Leave automatic triggers, including fork/PR and artifact-triggered builds, disabled. Do not provide production deployment credentials or configure production channels.
+2. Only authorized maintainers should run a reviewed, remotely fetchable full Git SHA. That revision controls the pipeline, npm scripts and dependencies. Uncommitted or unpushed changes are not remote build inputs; container execution alone is not a trust boundary for arbitrary contributor code.
+3. In an authenticated CLI context, set `project`, `job`, and `sha` to the selected project, saved job, and full SHA. Read the build ID from the launch output and set `build_id`; then select the exact artifact ID from the listing and set `artifact_id` before downloading.
+
+   ```sh
+   coyote job run "$job" --project "$project" --ref "$sha"
+   coyote build status "$build_id" --json
+   coyote build watch "$build_id"
+   coyote build logs "$build_id" --failed
+   coyote build artifacts "$build_id" --json
+   coyote build artifacts download "$build_id" --artifact "$artifact_id" --output website.tar.gz
+   shasum -a 256 website.tar.gz
+   ```
+
+   Use `--failed` when exactly one step failed, or `--step` with its index. Before extracting, compare the download hash with the stored SHA-256. For any future deployment, require a successful producer, the expected saved job and source SHA, the `website.tar.gz` artifact identity, the exact instance, and a matching stored and downloaded SHA-256. Artifact existence alone is not sufficient.
+
+4. During separately authorized verification, use **Assign version** in the [artifact repository UI](https://github.com/coyote-ci/coyote-ci/blob/main/docs/guides/artifacts-and-releases.md#keep-a-version-move-a-channel) to label a verified instance `git-<full-source-sha>`. Resolve that label in the UI to check the producer and exact instance; the CLI downloads by build and artifact ID, not by version label. Repeated builds retain distinct instances. Do not overwrite or rebind the label; compare checksums or extracted files as needed, since the same commit does not guarantee identical output.

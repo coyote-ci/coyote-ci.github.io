@@ -1,0 +1,31 @@
+version: 1
+pipeline:
+  name: website
+  image: node:24.23.0-bookworm@sha256:9a870218441ce75f25e49dff2ab2a8eefd47004b77da810b4b51986adf4cffcc
+env:
+  ASTRO_TELEMETRY_DISABLED: '1'
+steps:
+  - name: Validate, build, and package website
+    timeout_seconds: 900
+    run: |
+      set -eu
+      rm -f website.tar.gz website.tar.gz.tmp
+      test "$(node --version)" = v24.23.0
+      test "$(npm --version)" = 11.21.3
+      npm ci
+      npm run format:check
+      npm run lint
+      npm run check
+      npm run test:coverage
+      npm run build
+      test -f dist/index.html
+      unexpected=$(find dist \( ! -type d ! -type f -o -type f -links +1 \) -print -quit)
+      if [ -n "$unexpected" ]; then
+        printf 'Unexpected archive entry: %s\n' "$unexpected" >&2
+        exit 1
+      fi
+      tar -czf website.tar.gz.tmp -C dist .
+      mv website.tar.gz.tmp website.tar.gz
+    artifacts:
+      - name: website
+        path: website.tar.gz
