@@ -4,17 +4,111 @@ import SiteLayout from '../../layouts/SiteLayout.astro';
 
 <SiteLayout
   title="Community"
-  description="Contributor resources for the Coyote CI project."
+  description="Contribute to Coyote CI, report issues, suggest improvements, or explore the application and website source."
 >
-  <h1>Community</h1>
-  <ul>
-    <li>
-      <a href="https://github.com/coyote-ci/coyote-ci/blob/main/CONTRIBUTING.md">
-        Contributing to Coyote CI
-      </a>
-    </li>
-    <li>
-      <a href="https://github.com/coyote-ci/coyote-ci/issues">Issue tracker</a>
-    </li>
-  </ul>
+  <div class="site-reading community">
+    <header>
+      <p class="eyebrow">Open source &middot; Open collaboration</p>
+      <h1>Build with us.</h1>
+      <p>
+        Coyote CI is an early-stage, open-source project. Help shape its
+        approach to continuous integration, artifact management, and developer
+        experience.
+      </p>
+    </header>
+
+    <section>
+      <h2>Contribute</h2>
+      <p>
+        Improve application code, add tests, fix reliability problems, or make
+        the documentation and website clearer.
+      </p>
+      <ul>
+        <li>
+          <a href="https://github.com/coyote-ci/coyote-ci/blob/main/CONTRIBUTING.md">
+            Application contribution guide
+          </a>
+        </li>
+        <li>
+          <a href="https://github.com/coyote-ci/coyote-ci.github.io/blob/main/README.md">
+            Website development guide
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Report an issue or suggest an improvement</h2>
+      <p>
+        Use{' '}
+        <a href="https://github.com/coyote-ci/coyote-ci/issues">
+          application issues
+        </a>{' '}
+        or{' '}
+        <a href="https://github.com/coyote-ci/coyote-ci.github.io/issues">
+          website issues
+        </a>{' '}
+        for bug reports and feature suggestions.
+      </p>
+      <p>For bug reports, include:</p>
+      <ul>
+        <li>The relevant Coyote CI version or source revision.</li>
+        <li>Your deployment environment.</li>
+        <li>Steps to reproduce the problem.</li>
+        <li>What you expected and what actually happened.</li>
+      </ul>
+      <p>
+        For feature suggestions or architectural feedback, describe your use
+        case and what gets in the way today.
+      </p>
+      <p>
+        Remove credentials, tokens, secrets, and sensitive logs before posting.
+        Do not post security vulnerability details in public issues.
+      </p>
+    </section>
+
+    <section>
+      <h2>Explore the source</h2>
+      <p>
+        The{' '}
+        <a href="https://github.com/coyote-ci/coyote-ci">
+          Coyote CI application
+        </a>{' '}
+        is a self-hosted CI and artifact management platform licensed under the{' '}
+        <a href="https://github.com/coyote-ci/coyote-ci/blob/main/LICENSE">
+          Apache License 2.0
+        </a>
+        .
+      </p>
+      <p>
+        The{' '}
+        <a href="https://github.com/coyote-ci/coyote-ci.github.io">
+          website source
+        </a>{' '}
+        and imported technical documentation are also Apache 2.0. CC BY 4.0
+        applies only to original editorial works explicitly designated as such.
+        See the{' '}
+        <a href="https://github.com/coyote-ci/coyote-ci.github.io/blob/main/LICENSING.md">
+          website licensing policy
+        </a>
+        .
+      </p>
+    </section>
+  </div>
 </SiteLayout>
+
+<style>
+  .eyebrow {
+    font-weight: 600;
+  }
+
+  .community > section {
+    margin-block-start: 2rem;
+    padding-block-start: 1.5rem;
+    border-block-start: 1px solid var(--site-border);
+  }
+
+  .community h2 {
+    margin-block-start: 0;
+  }
+</style>
