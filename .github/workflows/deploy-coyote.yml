@@ -1,0 +1,90 @@
+name: Verify or publish Coyote website artifact
+
+on:
+  workflow_dispatch:
+    inputs:
+      artifact_version:
+        description: Exact immutable Coyote artifact version
+        required: true
+        type: string
+      publish:
+        description: Publish to production after verification
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  verify:
+    name: Verify Coyote website artifact
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    environment:
+      name: coyote-artifact-read
+      deployment: false
+    outputs:
+      source_sha: ${{ steps.prepare.outputs.source_sha }}
+    steps:
+      - run: test "$GITHUB_REF" = refs/heads/main
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify and prepare exact artifact
+        id: prepare
+        env:
+          ARTIFACT_VERSION: ${{ inputs.artifact_version }}
+          PUBLISH: ${{ inputs.publish }}
+          COYOTE_ORIGIN: ${{ vars.COYOTE_ORIGIN }}
+          COYOTE_PROJECT_ID: ${{ vars.COYOTE_PROJECT_ID }}
+          COYOTE_JOB_ID: ${{ vars.COYOTE_JOB_ID }}
+          COYOTE_READ_TOKEN: ${{ secrets.COYOTE_READ_TOKEN }}
+        run: python3 -I -B scripts/prepare-coyote-pages.py
+      - name: Upload verified static files
+        if: inputs.publish
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: ${{ steps.prepare.outputs.site_path }}
+          include-hidden-files: true
+
+  deploy:
+    name: Publish verified artifact to GitHub Pages
+    if: github.ref == 'refs/heads/main' && inputs.publish
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    concurrency:
+      group: website-pages-production
+      cancel-in-progress: false
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Require current main revision
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EXPECTED_SHA: ${{ needs.verify.outputs.source_sha }}
+        run: |
+          if [[ "$GITHUB_REF" != refs/heads/main || ! "$EXPECTED_SHA" =~ ^[0-9a-f]{40}$ || "$EXPECTED_SHA" != "$GITHUB_SHA" ]]; then
+            echo 'Publication refused: missing or inconsistent source revision.' >&2
+            exit 1
+          fi
+          response=$(curl -q --fail --silent --show-error --proto '=https' --connect-timeout 5 --max-time 15 --max-filesize 1048576 \
+            --header "Authorization: Bearer $GH_TOKEN" --header 'Accept: application/vnd.github+json' \
+            --write-out $'\n%{http_code}' "$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/git/ref/heads/main")
+          if [[ "${response##*$'\n'}" != 200 ]] || ! jq -es --arg sha "$EXPECTED_SHA" \
+            'length == 1 and (.[0] | .ref == "refs/heads/main" and .object.type == "commit" and .object.sha == $sha)' \
+            >/dev/null <<< "${response%$'\n'*}"; then
+            echo 'Publication refused: could not confirm the producer is current main.' >&2
+            exit 1
+          fi
+      - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        id: deployment
