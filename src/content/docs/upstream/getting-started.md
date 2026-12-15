@@ -29,6 +29,8 @@ steps:
 
 Choose **Run Now**. In **Activity > Builds**, open the new Proof build. The `verify` step should finish successfully. Open its logs and find `coyote-compose-ok`. Under artifacts, download `proof.txt` and open it: it contains exactly `coyote-compose-ok` followed by a newline. No `git push` or registry credentials are required.
 
-The saved job is reusable: [run it from the CLI](https://github.com/coyote-ci/coyote-ci/blob/b34029bb89bf5f4b5756c392e8baef62e0bd079c/docs/guides/agent-workflows.md), or [put its pipeline in your repository](/docs/guides/jobs-and-pipelines/) so future changes are reviewed alongside your code.
+The saved job is reusable: [run it from the CLI](https://github.com/coyote-ci/coyote-ci/blob/556f5fccba252c1c69fbc1cb7158426dec040986/docs/guides/agent-workflows.md), or [put its pipeline in your repository](/docs/guides/jobs-and-pipelines/) so future changes are reviewed alongside your code.
 
-Mechanically adapted from the [upstream source](https://github.com/coyote-ci/coyote-ci/blob/b34029bb89bf5f4b5756c392e8baef62e0bd079c/docs/getting-started.md).
+Moving an existing workflow? Follow the [GitHub Actions migration guide](/docs/guides/migrate-from-github-actions/) to run a repository-backed pipeline and verify its package.
+
+Mechanically adapted from the [upstream source](https://github.com/coyote-ci/coyote-ci/blob/556f5fccba252c1c69fbc1cb7158426dec040986/docs/getting-started.md).

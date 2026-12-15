@@ -1,38 +1,53 @@
 {
   "owner": "docs:sync",
   "repository": "https://github.com/coyote-ci/coyote-ci",
-  "commit": "b34029bb89bf5f4b5756c392e8baef62e0bd079c",
-  "manifestSha256": "0064e5eb48b2160c385fce3ff4e339b24f2e3579b1bf98060a1e4227e976f756",
+  "commit": "556f5fccba252c1c69fbc1cb7158426dec040986",
+  "manifestSha256": "252b03e4a187cecae5a277b6a6057f078d53af52b65680deb2b092bb02356c6e",
   "files": [
     {
       "source": "deploy/docs/single-host-compose.md",
       "path": "src/content/docs/upstream/docker-compose.md",
-      "sha256": "a4a687e7d38ddbd35c78e74c6b95f4eeb0d0592cea834e04ae58b0d92911d93e"
+      "sha256": "c4f3f34480b7dbaf572046fb6a6bd18840464fcc084fee1fb0b6822a1755a3b6"
     },
     {
       "source": "docs/getting-started.md",
       "path": "src/content/docs/upstream/getting-started.md",
-      "sha256": "580b356656e50a85714ca3e1fbd3146da5bce958ce6dae5946a942877cc00265"
+      "sha256": "8b787b22673d4d3ba44a8a6a4c7653dba5cfbedbaddfac71d951b67550cad094"
+    },
+    {
+      "source": "docs/guides/migrate-from-github-actions.md",
+      "path": "src/content/docs/upstream/migrate-from-github-actions.md",
+      "sha256": "13867fc28e666494882ad7bd13eb29787594f2aa729f394f49054996be32b07a"
+    },
+    {
+      "source": "docs/guides/github-app-integration.md",
+      "path": "src/content/docs/upstream/github-app-integration.md",
+      "sha256": "996f0d579a528955d40814a711d24c3285e59224efe6f4dd1683c7d030c85e26"
     },
     {
       "source": "docs/guides/jobs-and-pipelines.md",
       "path": "src/content/docs/upstream/jobs-and-pipelines.md",
-      "sha256": "ac210cf1e49680bc7177268a346c6aa67475486dd7dc681657962f4948ef9682"
+      "sha256": "8c9e3e492003f5559937d68329045e4396937588ffa0bdcf82a9fcec2a1716f2"
     },
     {
       "source": "docs/guides/builds-and-notifications.md",
       "path": "src/content/docs/upstream/builds-and-notifications.md",
-      "sha256": "3af21f91de9914373aca4daa9977d903c2356ec3ddcd6c4ca6478330eb28f266"
+      "sha256": "d420b8cdb233281ab2a85a488baf690b92a040e894c191ad82560b33d14d71aa"
     },
     {
       "source": "docs/guides/artifacts-and-releases.md",
       "path": "src/content/docs/upstream/artifacts-and-releases.md",
-      "sha256": "f57110a1a66447398f38ffee78453bf7a799ca796ca0d251bea66f79613e80bc"
+      "sha256": "c0f7fb13d86615e1c81298a4687aae334fce93a1e1d216397c450ce4ad172e13"
     },
     {
       "source": "docs/reference/pipeline.md",
       "path": "src/content/docs/upstream/pipeline.md",
-      "sha256": "507b4836625e0f0cb25130637dd4b4d88672e82e61e492f56937e215e93dd960"
+      "sha256": "7be7fd75df1cea8a46a2707e588c8789bf64b3909ee6c9b0487d62f3c2810cef"
+    },
+    {
+      "source": "docs/reference/execution-lifecycle.md",
+      "path": "src/content/docs/upstream/execution-lifecycle.md",
+      "sha256": "b2253bddb97e8b8a50166f7c75d139c091451ee51b445bbbc88e76aa74bcb99c"
     },
     {
       "source": "LICENSE",
