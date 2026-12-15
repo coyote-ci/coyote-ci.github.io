@@ -37,14 +37,24 @@ export default defineConfig({
           ],
         },
         {
-          label: 'Guides',
+          label: 'GitHub and Migration',
           items: [
-            'docs/guides/jobs-and-pipelines',
-            'docs/guides/builds-and-notifications',
-            'docs/guides/artifacts-and-releases',
+            'docs/guides/migrate-from-github-actions',
+            'docs/guides/github-app-integration',
           ],
         },
-        { label: 'Reference', items: ['docs/reference/pipeline'] },
+        {
+          label: 'Pipeline Authoring',
+          items: ['docs/guides/jobs-and-pipelines', 'docs/reference/pipeline'],
+        },
+        {
+          label: 'Builds, Artifacts, and Releases',
+          items: [
+            'docs/guides/artifacts-and-releases',
+            'docs/guides/builds-and-notifications',
+            'docs/reference/execution-lifecycle',
+          ],
+        },
         {
           label: 'Coyote CI',
           items: [

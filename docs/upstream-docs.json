@@ -1,6 +1,6 @@
 {
   "repository": "https://github.com/coyote-ci/coyote-ci",
-  "commit": "b34029bb89bf5f4b5756c392e8baef62e0bd079c",
+  "commit": "556f5fccba252c1c69fbc1cb7158426dec040986",
   "pages": [
     {
       "source": "deploy/docs/single-host-compose.md",
@@ -13,6 +13,18 @@
       "slug": "docs/getting-started",
       "title": "Your First Build",
       "description": "Create a project, run a saved job, and verify its log and artifact."
+    },
+    {
+      "source": "docs/guides/migrate-from-github-actions.md",
+      "slug": "docs/guides/migrate-from-github-actions",
+      "title": "Migrate from GitHub Actions",
+      "description": "Move a workflow to Coyote CI and verify the package before changing required checks."
+    },
+    {
+      "source": "docs/guides/github-app-integration.md",
+      "slug": "docs/guides/github-app-integration",
+      "title": "GitHub App Integration and CI Cutover",
+      "description": "Connect a GitHub App, pilot automatic builds and commit statuses, and cut over required checks safely."
     },
     {
       "source": "docs/guides/jobs-and-pipelines.md",
@@ -30,13 +42,19 @@
       "source": "docs/guides/artifacts-and-releases.md",
       "slug": "docs/guides/artifacts-and-releases",
       "title": "Artifacts and Releases",
-      "description": "Find build outputs, assign versions, move channels, and coordinate releases."
+      "description": "Trace build outputs, publish package and image versions, and coordinate application releases."
     },
     {
       "source": "docs/reference/pipeline.md",
       "slug": "docs/reference/pipeline",
       "title": "Pipeline Language",
-      "description": "Reference for pipeline commands, artifacts, dependencies, and caching."
+      "description": "Author pipeline YAML for commands, workspaces, caching, artifacts, and image builds."
+    },
+    {
+      "source": "docs/reference/execution-lifecycle.md",
+      "slug": "docs/reference/execution-lifecycle",
+      "title": "Execution Lifecycle Logs",
+      "description": "Correlate builds, execution attempts, and worker or controller events across process logs."
     }
   ],
   "upstreamLinks": [
@@ -45,6 +63,9 @@
     "backend/docs/application-releases.md",
     "backend/docs/artifact-model.md",
     "backend/docs/kubernetes-execution.md",
+    "backend/docs/oidc-provider-registration.md",
+    "backend/docs/service-account-credentials.md",
+    "backend/docs/swagger.yaml",
     "backend/docs/workspace-revisions.md",
     "deploy/docs/database-migrations.md",
     "deploy/docs/gcp-cloud-sql-postgres.md",
