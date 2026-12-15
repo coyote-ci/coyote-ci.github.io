@@ -13,6 +13,14 @@ npm run dev
 
 Open the local URL printed by Astro, usually `http://localhost:4321`. To serve the production output instead, run `npm run build` followed by `npm run preview`.
 
+Enable the versioned pre-commit hook once per clone after installing dependencies:
+
+```sh
+git config --local core.hooksPath .githooks
+```
+
+The hook runs the same Prettier check as CI against the staged snapshot without changing your files. If it fails, format the reported files and stage the fixes before retrying.
+
 ## Validation
 
 ```sh

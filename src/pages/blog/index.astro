@@ -1,6 +1,6 @@
 ---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getCollection } from 'astro:content';
-import SiteLayout from '../../layouts/SiteLayout.astro';
 import {
   articlePath,
   blogDescription,
@@ -16,16 +16,29 @@ const articles = selectPublished(
 );
 ---
 
-<SiteLayout title="Engineering Blog" description={blogDescription}>
-  <link
-    slot="head"
-    rel="alternate"
-    type="application/rss+xml"
-    title={feedTitle}
-    href={new URL(feedPath, Astro.site)}
-  />
+<StarlightPage
+  frontmatter={{
+    title: 'Notes from the build.',
+    description: blogDescription,
+    tableOfContents: false,
+    prev: false,
+    next: false,
+    pagefind: false,
+    head: [
+      { tag: 'title', content: 'Engineering Blog | Coyote CI' },
+      {
+        tag: 'link',
+        attrs: {
+          rel: 'alternate',
+          type: 'application/rss+xml',
+          title: feedTitle,
+          href: new URL(feedPath, Astro.site).href,
+        },
+      },
+    ],
+  }}
+>
   <header class="site-reading blog-header">
-    <h1>Notes from the build.</h1>
     <p>{blogDescription}</p>
     <a href={feedPath}>Subscribe via RSS</a>
   </header>
@@ -61,7 +74,7 @@ const articles = selectPublished(
       ))}
     </ol>
   )}
-</SiteLayout>
+</StarlightPage>
 
 <style>
   .blog-header {

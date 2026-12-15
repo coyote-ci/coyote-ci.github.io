@@ -1,6 +1,6 @@
 # Website Architecture
 
-Astro generates static HTML into `dist/`. Custom routes and the shared site shell live in `src/`; Starlight owns `/docs/`, the docs sidebar, accessibility features, and local Pagefind search. Put docs entries under `src/content/docs/docs/` to mount them at `/docs/` without changing Astro's root base. The canonical site origin is `https://coyote-ci.com`.
+Astro generates static HTML into `dist/`. Starlight owns `/docs/` and provides the shared page shell for `/blog/` and `/blog/<slug>/`, including the docs sidebar, accessibility features, theme controls, and local Pagefind search. The blog routes use `StarlightPage` but still own their separate collection, Markdown rendering, publication filtering, and RSS. Article headings supply the table of contents, and Pagefind indexes published articles but not the blog index. The homepage, releases, and community retain the custom site shell. Put docs entries under `src/content/docs/docs/` to mount them at `/docs/` without changing Astro's root base. The canonical site origin is `https://coyote-ci.com`.
 
 Tailwind v4 runs through its Vite plugin. Shared styles use Starlight's compatibility layer and explicit layer order without a second global reset. Strict TypeScript and `astro check` cover Astro components and content configuration. npm locks the full dependency graph; use the supported TypeScript version from `package.json` rather than bypassing the checker peer range.
 
