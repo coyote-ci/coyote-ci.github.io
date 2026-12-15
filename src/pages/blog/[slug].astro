@@ -1,7 +1,7 @@
 ---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
-import SiteLayout from '../../layouts/SiteLayout.astro';
 import {
   blogPath,
   feedPath,
@@ -27,23 +27,34 @@ interface Props {
 
 const { article } = Astro.props;
 const { data } = article;
-const { Content } = await render(article);
+const { Content, headings } = await render(article);
 ---
 
-<SiteLayout title={data.title} description={data.description}>
-  <link
-    slot="head"
-    rel="alternate"
-    type="application/rss+xml"
-    title={feedTitle}
-    href={new URL(feedPath, Astro.site)}
-  />
-  <a class="back" href={blogPath}>
-    Back to the blog
-  </a>
-  <article aria-labelledby="article-title">
-    <header class="site-reading article-header">
-      <h1 id="article-title">{data.title}</h1>
+<StarlightPage
+  {headings}
+  frontmatter={{
+    title: data.title,
+    description: data.description,
+    prev: false,
+    next: false,
+    head: [
+      {
+        tag: 'link',
+        attrs: {
+          rel: 'alternate',
+          type: 'application/rss+xml',
+          title: feedTitle,
+          href: new URL(feedPath, Astro.site).href,
+        },
+      },
+    ],
+  }}
+>
+  <article class="site-reading" aria-labelledby="_top">
+    <header class="article-header">
+      <a class="back" href={blogPath}>
+        Back to the blog
+      </a>
       <p class="byline">
         {data.author} ·{' '}
         <time datetime={data.publishedAt}>
@@ -62,12 +73,11 @@ const { Content } = await render(article);
       <Content />
     </div>
   </article>
-</SiteLayout>
+</StarlightPage>
 
 <style>
   .back {
     display: inline-block;
-    margin-block-end: 1.5rem;
   }
   article {
     min-inline-size: 0;
@@ -103,9 +113,15 @@ const { Content } = await render(article);
     max-inline-size: 100%;
     block-size: auto;
   }
+  .article-body :global(img[src='/images/blog/modern-problems.gif']) {
+    inline-size: 249px;
+  }
   .article-body :global(pre),
   .article-body :global(.site-table-scroll) {
     overflow-wrap: normal;
+  }
+  .article-body :global(.site-table-scroll table) {
+    display: table;
   }
   .article-body :global(th),
   .article-body :global(td) {
