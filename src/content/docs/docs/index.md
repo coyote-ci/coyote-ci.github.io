@@ -5,8 +5,8 @@ description: Technical documentation for Coyote CI.
 
 ## Start here
 
-- [Docker Compose installation](/docs/install/docker-compose/) for a dedicated host, or the upstream [single-host evaluation quickstart](https://github.com/coyote-ci/coyote-ci/blob/556f5fccba252c1c69fbc1cb7158426dec040986/README.md#quickstart-docker-compose-on-one-host).
-- [Helm installation](https://github.com/coyote-ci/coyote-ci/blob/556f5fccba252c1c69fbc1cb7158426dec040986/deploy/helm/README.md#install-a-published-release) in the upstream Kubernetes guide.
+- [Docker Compose installation](/docs/install/docker-compose/) for evaluation or an authenticated site on a dedicated host.
+- [Helm installation](https://github.com/coyote-ci/deployment-examples/tree/main/kubernetes) from the public deployment examples.
 - [Your First Build](/docs/getting-started/): create a saved job, run it, and verify the step log and downloaded artifact.
 
 ## Guides and reference

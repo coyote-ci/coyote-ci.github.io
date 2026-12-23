@@ -68,6 +68,8 @@ npm run docs:sync -- --check
 
 Dry-run fetches and validates the pin without writing to the website checkout. Sync writes the generated snapshot, license and lock; review all three in the same diff. Check verifies the committed snapshot offline and runs as part of `npm run check` before Astro type checking. Do not edit generated Markdown, the imported license, or the lock by hand.
 
+The [Docker Compose entry point](src/content/docs/docs/install/docker-compose.md) is website-owned. Update its guide and bootstrap links together only after verifying the exact public deployment-examples commit against a published release. Do not add the historical product installer guide back to the import manifest.
+
 If source validation fails, correct the manifest or select a corrected upstream revision; the current snapshot is left intact. If integrity checks report missing, edited, or unexpected files, inspect the diff, preserve any work, and restore the affected generated files and lock to the last known-good snapshot before retrying. Do not delete the lock to force a sync. After an interrupted write, recover the same way.
 
 ## CI and production deployment

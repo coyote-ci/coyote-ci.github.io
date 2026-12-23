@@ -2,13 +2,8 @@
   "owner": "docs:sync",
   "repository": "https://github.com/coyote-ci/coyote-ci",
   "commit": "556f5fccba252c1c69fbc1cb7158426dec040986",
-  "manifestSha256": "252b03e4a187cecae5a277b6a6057f078d53af52b65680deb2b092bb02356c6e",
+  "manifestSha256": "51919ab6f8ef26abff21992fa623a210aef2a80bb773579ed880f95467ecee33",
   "files": [
-    {
-      "source": "deploy/docs/single-host-compose.md",
-      "path": "src/content/docs/upstream/docker-compose.md",
-      "sha256": "c4f3f34480b7dbaf572046fb6a6bd18840464fcc084fee1fb0b6822a1755a3b6"
-    },
     {
       "source": "docs/getting-started.md",
       "path": "src/content/docs/upstream/getting-started.md",

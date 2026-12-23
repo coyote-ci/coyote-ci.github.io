@@ -3,12 +3,6 @@
   "commit": "556f5fccba252c1c69fbc1cb7158426dec040986",
   "pages": [
     {
-      "source": "deploy/docs/single-host-compose.md",
-      "slug": "docs/install/docker-compose",
-      "title": "Docker Compose",
-      "description": "Install and maintain Coyote CI on a dedicated Docker host."
-    },
-    {
       "source": "docs/getting-started.md",
       "slug": "docs/getting-started",
       "title": "Your First Build",
