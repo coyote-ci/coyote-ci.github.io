@@ -98,6 +98,30 @@ test('transforms only syntax identified by Markdown parsing and records the pinn
   assert.equal(outputs[2].content, sources.LICENSE);
 });
 
+test('links the historical Compose source to the website-owned install page', () => {
+  const body =
+    '# H1\n\n[install](../deploy/docs/single-host-compose.md#first-installation) [guide](../deploy/docs/single-host-compose.md)\n';
+  const manifest = validateManifest(input);
+  const outputs = generate(manifest, (path) =>
+    read(path, { ...sources, [first.source]: body }),
+  );
+  assert.ok(
+    outputs[0].content.includes(
+      '[install](/docs/install/docker-compose/#first-installation) [guide](/docs/install/docker-compose/)',
+    ),
+  );
+  assert.throws(
+    () =>
+      generate(manifest, (path) =>
+        read(path, {
+          ...sources,
+          [first.source]: body.replace('#first-installation', '#unknown'),
+        }),
+      ),
+    /Unreviewed upstream link/,
+  );
+});
+
 test('rewrites link definitions without reformatting labels, titles, or local fragments', () => {
   const body =
     '# H1\n\n## Options\n\n[local](#options) [*second*](<guide/second.md> "a title") [reference][other]\n\n[other]: ../README.md#legacy\n';

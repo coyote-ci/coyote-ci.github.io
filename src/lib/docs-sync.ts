@@ -313,6 +313,12 @@ function resolveLink(
   const target = relative
     ? sourcePath(posix.join(posix.dirname(page.source), decoded))
     : page.source;
+  if (
+    target === 'deploy/docs/single-host-compose.md' &&
+    (fragment === undefined || fragment === 'first-installation')
+  ) {
+    return `/docs/install/docker-compose/${fragment ? `#${fragment}` : ''}`;
+  }
   const published = manifest.pages.find(({ source }) => source === target);
   if (!published && !manifest.upstreamLinks.includes(target))
     throw Error(`Unreviewed upstream link: ${target}`);
